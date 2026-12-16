@@ -1,0 +1,53 @@
+/* Экран записи #composer (entry.js): отдельный корень над экранами (--z-screen), под шторками #layer (--z-sheet).
+   Высоту и top ставит composerFit() по visualViewport; без JS — inset:0. --kb — высота клавиатуры. */
+#composer{display:none;position:fixed;left:0;right:0;top:0;height:100%;z-index:var(--z-screen);--kb:0px}
+#composer.on{display:block}
+html.cmp-open,html.cmp-open body{overflow:hidden}
+/* экран блокировки рисуется в #app — запись не должна оставаться поверх него */
+body:has(#app .lockscr) #composer{display:none}
+
+.cmp{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--card);color:var(--text);
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);animation:cmpUp .26s cubic-bezier(.2,.8,.2,1)}
+#composer.out .cmp{transform:translateY(100%);transition:transform .2s ease-in}
+@keyframes cmpUp{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.cmp{animation:none}#composer.out .cmp{transition:none}}
+
+/* верх: закрыть · заголовок · пусто */
+.cmp-top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;border-bottom:1px solid var(--line)}
+.cmp-x{background:none}
+.cmp-sp{flex:none;width:44px}
+.cmp-ttl{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px}
+.cmp-ttl b{font-size:17px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-ttl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* середина: прокручивается сама, страница под экраном не двигается */
+.cmp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+.cmp-body>*{flex-shrink:0}
+.cmp-txt{width:100%;min-height:96px;border:0;border-radius:16px;background:var(--field);color:var(--text);padding:12px 14px;
+  font:inherit;font-size:16px;line-height:22px;resize:none;outline:none;overflow:hidden}
+.cmp-sel{gap:6px}
+.cmp-sel[hidden]{display:none}
+.cmp-sel .chip{height:30px;padding:0 11px;font-size:13px}
+.cmp-body .srow{border-top:1px solid var(--line)}
+.cmp-vis{display:flex;flex-direction:column;gap:8px}
+.cmp-vis .seg{background:var(--field)}
+.cmp-vis .seg button{flex:1;color:var(--text)}
+.sw:disabled,.seg button:disabled{opacity:.6}
+.seg button.on:disabled{opacity:1}
+
+/* низ: панель действий — всегда над клавиатурой (экран ужат до видимой части) */
+.cmp-bar{flex:none;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+#composer.kb .cmp-bar{padding-bottom:8px}
+.cmp-bar .tgpanel>div{max-height:calc(var(--cmp-h,600px) * .38);overflow-y:auto;overscroll-behavior:contain}
+.cmp-bar .tgpanel.open{margin:0 0 8px}
+.cmp-bar .tgwrap{min-height:44px}
+.cmp-bar .tgbtn{height:36px;border-radius:18px;padding:0 4px;gap:3px;position:relative}
+.cmp-bar .tgbar{padding:4px 0}
+.cmp-bar .tgbtn::after{content:'';position:absolute;inset:-4px 0}   /* тап-зона 44px по высоте */
+.cmp-bar .tgback{height:36px}
+/* круглая отправка — общий размер .send (36px), тап-зона 44px */
+.cmp-send{margin:4px;position:relative}
+.cmp-send::after{content:'';position:absolute;inset:-4px}
+.cmp-send:disabled{opacity:.5}
