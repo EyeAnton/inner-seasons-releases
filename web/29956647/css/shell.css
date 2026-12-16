@@ -1,0 +1,112 @@
+/* Оболочка: шапка (профиль · календарь · отправить), нижние вкладки, «+ запись», карточки в карточках.
+   Слои — только var(--z-*) из base.css. Тап-зоны — не меньше 44px. */
+
+/* ---------- шапка: всегда сверху ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:var(--z-chrome);height:calc(var(--hdr-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.hbtn{height:44px;min-width:44px;border:0;border-radius:22px;background:none;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;gap:6px}
+.hbtn .i{width:24px;height:24px}
+.hprof{justify-self:start}
+.hprof.on .ava{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.hcal{justify-self:center;padding:0 14px 0 12px;background:var(--field);font-size:14px;font-weight:700}
+.hcal .hcd{font-variant-numeric:tabular-nums}
+.hcal.on{background:var(--btnSoft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hsend{justify-self:end;color:var(--accent)}
+.hsend[data-nopartner]{color:var(--text2)}
+.ava{border-radius:50%;background:var(--btn);color:var(--btnText);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none;object-fit:cover;line-height:1}
+.ava.emo{background:var(--field)}
+
+/* экран под шапкой, над вкладками и «+» */
+.screen{padding-top:calc(var(--hdr-h) + env(safe-area-inset-top))}
+.screen .content{padding-bottom:calc(var(--tabs-h) + 96px + env(safe-area-inset-bottom))}
+.s-today.content,.s-results.content{padding-top:12px}
+
+/* ---------- нижние вкладки ---------- */
+.tabs button .i{width:24px;height:24px}
+.tabs .dot{background:#E5484D;color:#fff;left:calc(50% + 8px)}
+.typing .tabs,.typing .fab2{display:none}
+
+/* ---------- «+ запись» — на всех экранах ---------- */
+.fab2{position:fixed;right:16px;bottom:calc(var(--tabs-h) + 14px + env(safe-area-inset-bottom));z-index:var(--z-fab);width:56px;height:56px;border:0;border-radius:28px;
+  background:var(--btn);color:var(--btnText);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:0}
+.fab2 .i{width:26px;height:26px;stroke-width:2.2}
+.fab2.chatmode{position:absolute;top:calc(var(--hdr-h) + env(safe-area-inset-top) + 10px);bottom:auto;right:16px;width:auto;height:44px;padding:0 14px 0 10px;gap:4px;border-radius:22px;font-size:14px;font-weight:700;box-shadow:none}
+.fab2.chatmode .i{width:20px;height:20px}
+
+/* ---------- вкладки главного экрана «Сегодня | Итоги» ---------- */
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:24px;background:var(--segBg)}
+.subtabs button{min-height:44px;border:0;border-radius:20px;background:none;color:var(--text);font-size:15px;font-weight:600}
+.subtabs button.on{background:var(--segOn);color:var(--segOnText);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* ---------- герой «Сегодня» — карточка ---------- */
+.hero.hcard{border-radius:24px;padding:16px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.hcard .hrow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hcard .day{padding:0}
+.hcard .badge{box-shadow:inset 0 0 0 1px var(--track)}
+.hcard .hname,.hcard .hprog{position:relative;display:flex;flex-direction:column;gap:6px}
+.htoday.hcard .hlink{margin:0;width:100%}
+
+/* ---------- карточки в карточках ---------- */
+.card-h{display:flex;align-items:center;gap:10px;min-height:28px}
+.card-h>b{flex:1;font-size:16px;line-height:22px}
+.tile{background:var(--field);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.tile .feel{gap:8px}
+.tip{font-size:15px;line-height:22px;color:var(--text2)}
+.tlink{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:64px;border:0;text-align:left;color:var(--text);font:inherit}
+.tlink .tl{flex:1;min-width:0;display:flex;flex-direction:column}
+.tlink .tl .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlink>.i{flex:none;color:var(--text2)}
+.tlink .ico.sm{background:var(--card)}
+.sec-h{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);padding:10px 4px 0}
+
+/* бейдж «как у уведомлений» */
+.nbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E5484D;color:#fff;font-size:12px;font-weight:800;line-height:1;flex:none}
+
+/* ---------- теги: эмодзи + подпись, всегда видны ---------- */
+.tagbs{display:flex;flex-wrap:wrap;gap:6px}
+.tagb{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 7px;border-radius:14px;font-size:13px;line-height:1;font-weight:600;white-space:nowrap;
+  background:color-mix(in srgb,var(--g) 75%,transparent);color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gA) 35%,transparent)}
+.tagb i{font-style:normal;font-size:15px}
+.chip .te{font-style:normal;font-size:15px;margin-right:5px}
+.chip.t{display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+
+/* ---------- подсказка «Итоги цикла» на главном ---------- */
+.rhint{position:relative;padding-right:52px;gap:6px;cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--f) 70%,var(--card)),var(--card) 75%)}
+.rhint .rx{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--text2);display:flex;align-items:center;justify-content:center;z-index:var(--z-raised)}
+.rhint .rx .i{width:20px;height:20px}
+.rh-k{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fA)}
+.rh-k .i{width:16px;height:16px}
+.rh-go{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:700;color:var(--accent)}
+.rh-go .i{width:18px;height:18px}
+
+/* ---------- вкладка «Итоги» ---------- */
+.rintro .rh{font-size:20px;line-height:26px}
+.rcard .rdot{width:14px;height:14px;border-radius:7px;background:var(--f);box-shadow:inset 0 0 0 1.5px var(--fA);flex:none}
+.rcard .rt{flex:1;display:flex;flex-direction:column}
+.rlines p{font-size:14px;line-height:20px}
+
+/* ---------- профиль ---------- */
+.icon-btn.back{background:none;margin-left:-10px}
+.pcard{gap:12px}
+.phead{display:flex;align-items:center;gap:14px}
+.phead .pt{flex:1;min-width:0;display:flex;flex-direction:column}
+.phead .pt b{font-size:20px;line-height:26px}
+.phead .pt .small{overflow:hidden;text-overflow:ellipsis}
+.avopts{display:flex;flex-wrap:wrap;gap:8px}
+.avopt{width:48px;height:48px;border:0;border-radius:24px;background:var(--card);font-size:22px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
+.avopt img{width:100%;height:100%;object-fit:cover}
+.avopt.on{box-shadow:0 0 0 2px var(--field),0 0 0 4px var(--accent)}
+.pfields{gap:0;padding-top:4px;padding-bottom:4px}
+.pfield{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-top:1px solid var(--line)}
+.pfield:first-child{border-top:0}
+.pfield>span:first-child{font-weight:600}
+.pin{display:flex;align-items:center;gap:6px}
+.pin input{width:150px;height:44px;border:0;border-radius:12px;background:var(--card);padding:0 12px;text-align:right;outline:none;color:var(--text)}
+.pin input[inputmode=decimal]{width:84px}
+.pin em{font-style:normal;color:var(--text2);font-size:14px;min-width:24px}
+/* тап-зона чипов тегов — 44px по высоте (видимая высота 36px) */
+.chip.t{position:relative}
+.chip.t::after{content:"";position:absolute;inset:-4px 0}
+.chips.scroll{padding:4px 0;margin:-4px 0}
+.tolink{position:relative}
+.tolink::after{content:"";position:absolute;inset:-11px 0}
