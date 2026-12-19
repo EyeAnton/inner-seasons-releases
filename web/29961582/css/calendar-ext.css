@@ -1,0 +1,56 @@
+/* Календарь: переходные дни между сезонами и лунный вид */
+:root{--tr:#DDD3EC;--trT:#2E2A2C;--trA:#6B52A3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tr:#3B3152;--trT:#F2ECEE;--trA:#B9A6E8}}
+:root[data-theme="dark"]{--tr:#3B3152;--trT:#F2ECEE;--trA:#B9A6E8}
+
+/* переходный день: свой цвет, по рамке — две стрелки по часовой стрелке, вместе образуют рамку */
+/* фон — градиент сезонов (.gated, --g1/--g2 из токенов сезонов, a.css); здесь только стрелки */
+.dcell.trans{color:var(--fT)}
+.dcell.trans.future{color:var(--text2)}
+.dcell .trf{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dcell .trf path:not(.hd){stroke:var(--trA);stroke-width:1;stroke-opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+.dcell .trf .hd{fill:var(--trA);stroke:none}
+.dcell.trans.guess{opacity:1}
+
+/* записи дня — бейдж как у уведомлений: красный кружок с числом в правом верхнем углу */
+.dcell .nbadge{position:absolute;top:-4px;right:-4px;z-index:var(--z-raised);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#E5484D;color:#fff;font-size:10px;line-height:16px;font-weight:700;font-style:normal;text-align:center;box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
+
+/* день без отметки бледнее не прозрачностью ячейки (иначе бледнеет и бейдж), а смешением цвета с фоном карточки */
+.dcell.guess:not(.gated):not(.moononly){opacity:1;background:color-mix(in srgb,var(--f) 50%,var(--card));color:color-mix(in srgb,var(--fT) 55%,var(--card))}
+
+/* лунный вид (луна — в левом верхнем углу, чтобы не спорить с бейджем записей) */
+.dcell .mo{position:absolute;top:2px;left:3px;font-style:normal;font-size:11px;line-height:12px}
+.dcell .mo.ev{font-size:14px;line-height:15px;top:1px}
+.dcell.moononly{background:var(--field);color:var(--text)}
+.dcell.moononly.future{background:none;box-shadow:inset 0 0 0 1.5px var(--field);color:var(--text2)}
+.dcell.moononly .mo{position:static;font-size:16px;line-height:18px}
+.dcell.moononly .mo.ev{font-size:19px;line-height:20px}
+
+/* Верхняя шапка, компактный выбор, стрелки внутри общей рамки месяца. */
+.cal-page-bar h1{margin:0}
+.cal-today{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;color:var(--text);border:0;background:none;font:inherit}
+.cal-today .i{color:var(--accent)}
+.cal-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:0;padding:0;border:1px solid var(--line,var(--field));border-radius:16px;text-align:center}
+.cal-head .calnav{border:0;background:none;border-radius:14px}
+.calmonth{font-size:16px;text-transform:capitalize}
+.cal-mode{min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 6px;font-size:13px}
+.cal-mode span{flex:none}
+.cal-mode select{min-width:0;max-width:68%;min-height:44px;padding:0 6px;border:1px solid var(--line,var(--field));border-radius:10px;background:var(--field);color:var(--text);font:inherit;text-overflow:ellipsis}
+.cal-legend{display:flex;align-items:center;gap:6px;color:var(--text2);font-size:11px;padding:2px 5px}
+.cal-noted{width:8px;height:8px;border-radius:50%;background:#E5484D}
+.dcell .mo,.dcell .mo.ev,.dcell.moononly .mo,.dcell.moononly .mo.ev{position:static;display:grid;place-items:center;height:14px;line-height:1}
+.moon-phase{width:14px;height:14px;flex:none;vertical-align:middle}
+.dcell:has(.mo){min-height:57px}
+.dcell.moononly.gated{background:var(--field)}
+.dcell.moononly.future.gated{background:none;border:0;box-shadow:inset 0 0 0 1px var(--field)}
+.dcell.moononly.now,.dcell.moononly.sel{box-shadow:inset 0 0 0 2px var(--text)}
+.cal-moon-details{display:grid;gap:5px;padding:10px 12px;border-radius:12px;background:var(--field);color:var(--text2);font-size:13px}
+.cal-moon-details>div{color:var(--text)}
+.cal-moon-details .cal-mode{padding:0}
+.cal-moon-time{white-space:normal}
+
+/* Светло-жёлтая весна и зелёное лето; контраст текста сохраняется в обоих режимах. */
+[data-theme=soft][data-mode=light]{--s:#F5E6B2;--u:#CFE8D5;--sA:#795915;--uA:#376E48}
+[data-theme=soft][data-mode=dark]{--s:#493C25;--u:#2B4134;--sA:#E9CE86;--uA:#A4D1AE}
+[data-theme=bright][data-mode=light]{--s:#EBC75E;--u:#226447;--sT:#26221B;--uT:#FFF;--sA:#785415;--uA:#226447}
+[data-theme=bright][data-mode=dark]{--s:#D4AF4B;--u:#2E684A;--sT:#222;--uT:#FFF;--sA:#E9CE86;--uA:#B6DBBF}

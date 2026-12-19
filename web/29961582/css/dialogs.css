@@ -1,0 +1,67 @@
+/* Диалоги: список чатов и чат. Блоки-прямоугольники, внутри — плитки (карточки в карточках). */
+.dlg{display:contents}
+.dlg .av{width:44px;height:44px;border-radius:22px;font-size:18px}
+
+/* список */
+.dlg-list{gap:8px;padding:10px}
+.dlg-row{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px;border:0;border-radius:14px;background:var(--field);color:var(--text);text-align:left;width:100%;font:inherit}
+.dlg-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dlg-main b{font-size:16px;line-height:22px}
+.dlg-prev{font-size:14px;line-height:20px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg-row.new .dlg-prev{color:var(--text);font-weight:600}
+.dlg-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dlg-side small{font-size:12px;color:var(--text2)}
+.dlg-badge{min-width:20px;height:20px;border-radius:10px;padding:0 6px;background:#E5484D;color:#fff;font-size:12px;line-height:20px;font-weight:700;text-align:center}
+
+/* Чат занимает видимую часть экрана. Навигация остаётся под полем даже над клавиатурой. */
+body:has(.dlg-chat){overflow:hidden}
+#app:has(.dlg-chat)>.hdr{display:none}
+.screen:has(.dlg-chat){
+  position:fixed;inset:var(--dlg-view-top,0px) 0 auto;height:var(--dlg-view-h,100dvh);
+  padding:0 0 calc(var(--tabs-h) + env(safe-area-inset-bottom));display:flex;flex-direction:column;
+}
+#app:has(.dlg-chat)>.tabs{
+  top:calc(var(--dlg-view-top,0px) + var(--dlg-view-h,100dvh) - var(--tabs-h) - env(safe-area-inset-bottom));
+  bottom:auto;height:calc(var(--tabs-h) + env(safe-area-inset-bottom));
+}
+#app:has(.dlg-chat)>.fab2.chatmode{
+  position:fixed;top:calc(var(--dlg-view-top,0px) + env(safe-area-inset-top) + 8px);
+}
+.dlg-head{flex:none;justify-content:flex-start;gap:8px;padding:calc(7px + env(safe-area-inset-top)) 108px 7px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.dlg-head h1{font-size:19px;line-height:24px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg-peer{min-width:0}
+.dlg-peer small{display:block;color:var(--text2);font-size:12px;line-height:16px;min-height:16px}
+.dlg-back{background:none;flex:none}
+.dlg .dlg-head .av{width:40px;height:40px;background:var(--field);color:var(--text);display:grid;place-items:center;flex:none}
+.dlg-thread{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+.dlg-feed{display:flex;flex-direction:column;gap:8px;padding:12px 12px 16px;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.dlg-empty{margin:auto;text-align:center}
+.dlg-b{max-width:min(88%,580px);padding:9px 12px;border-radius:16px 16px 16px 5px;background:var(--field);font-size:15px;line-height:22px;align-self:flex-start;overflow-wrap:anywhere;flex:none}
+.dlg-b.out{align-self:flex-end;background:var(--mine);border-radius:16px 16px 5px}
+.dlg-b.new{box-shadow:inset 0 0 0 1px var(--accent)}
+.dlg-b small{display:block;text-align:right;color:var(--text2);font-size:11px;line-height:16px;margin-top:3px}
+.dlg-b [data-message-text],.msg-in>div{white-space:pre-wrap}
+.dlg-b.just-sent{animation:dlg-send .18s ease-out}
+@keyframes dlg-send{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dlg-b.just-sent{animation:none}}
+.dlg-bar{position:relative;flex:none;background:var(--bg);border-top:1px solid var(--line);padding:3px 12px 4px}
+.dlg-pickers{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.dlg-emojis{display:flex;align-items:center;min-width:0}
+.dlg-emojis button,.dlg-phrases-btn,.dlg-mic{border:0;background:none;color:var(--text);font:inherit;min-height:44px;padding:0 4px}
+.dlg-emojis button{font-size:18px;min-width:34px}
+.dlg-phrases-btn{font-size:12px;font-weight:700;white-space:nowrap;text-align:right;padding:0 7px;color:var(--accent)}
+.dlg-presets{position:absolute;z-index:var(--z-raised);right:10px;bottom:100%;width:min(330px,calc(100vw - 20px));max-height:min(190px,calc(var(--dlg-view-h,520px) * .28));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dlg-presets[hidden]{display:none}
+.dlg-pc{min-height:44px;background:var(--field);color:var(--text);border:0;border-radius:10px;padding:8px 10px;text-align:left;font:inherit;font-size:14px;overflow-wrap:anywhere}
+.dlg-pc span{color:var(--accent)}
+.dlg-go{position:relative;flex:none;width:36px;height:36px;margin:4px;border:0;border-radius:18px;background:var(--btn);color:var(--btnText);display:flex;align-items:center;justify-content:center;padding:0}
+.dlg-go::after{content:"";position:absolute;inset:-4px}
+.dlg-go .i{width:18px;height:18px}
+.dlg-go:disabled{opacity:.5}
+.dlg-mic{min-width:44px}
+.dlg-mic[aria-pressed=true]{background:var(--field);border-radius:22px}
+.dlg-own{box-sizing:border-box;min-width:0;flex:1;resize:none;min-height:44px;max-height:108px;font-size:16px}
+.dlg-bar-row{display:flex;align-items:flex-end;gap:4px}
+.dlg-meta{display:flex;justify-content:space-between;gap:6px;min-height:0;font-size:12px;padding:0 4px}
+.dlg-cnt.over{color:var(--accent);font-weight:700}
+@media(max-width:320px){.dlg-emojis button{min-width:30px}.dlg-head{padding-right:94px}}
